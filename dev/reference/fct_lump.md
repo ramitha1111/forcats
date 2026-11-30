@@ -71,9 +71,9 @@ x <- factor(letters[rpois(100, 5)])
 table(x)
 #> x
 #>  a  b  c  d  e  f  g  h  i 
-#>  1  9 13 24 13 18 12  8  2 
+#>  1 10 15 19 14 18 13  8  2 
 table(fct_lump(x, n = 3))
 #> 
-#>     c     d     e     f Other 
-#>    13    24    13    18    32 
+#>     c     d     f Other 
+#>    15    19    18    48 
 ```

@@ -48,12 +48,14 @@ forcats is part of the core tidyverse, so you can load it with
 [`library(forcats)`](https://forcats.tidyverse.org/).
 
 ``` r
+
 library(forcats)
 library(dplyr)
 library(ggplot2)
 ```
 
 ``` r
+
 starwars |> 
   filter(!is.na(species)) |>
   count(species, sort = TRUE)
@@ -74,6 +76,7 @@ starwars |>
 ```
 
 ``` r
+
 starwars |>
   filter(!is.na(species)) |>
   mutate(species = fct_lump(species, n = 3)) |>
@@ -88,6 +91,7 @@ starwars |>
 ```
 
 ``` r
+
 ggplot(starwars, aes(x = eye_color)) + 
   geom_bar() + 
   coord_flip()
@@ -96,6 +100,7 @@ ggplot(starwars, aes(x = eye_color)) +
 ![](reference/figures/README-unordered-plot-1.png)
 
 ``` r
+
 starwars |>
   mutate(eye_color = fct_infreq(eye_color)) |>
   ggplot(aes(x = eye_color)) + 

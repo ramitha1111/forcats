@@ -28,15 +28,15 @@ A factor.
 ``` r
 f <- fct(letters[rpois(100, 10)])
 unique(f)     # in order of appearance
-#>  [1] i e m l j k h g q n s o f p
-#> Levels: i e m l j k h g q n s o f p
+#>  [1] k l h o g e m f s j i q n p
+#> Levels: k l h o g e m f s j i q n p
 fct_unique(f) # in order of levels
-#>  [1] i e m l j k h g q n s o f p
-#> Levels: i e m l j k h g q n s o f p
+#>  [1] k l h o g e m f s j i q n p
+#> Levels: k l h o g e m f s j i q n p
 
 f <- fct(letters[rpois(100, 2)], letters[1:20])
 unique(f)     # levels that appear in data
-#> [1] b a d c e f
+#> [1] b c a d g e f
 #> Levels: a b c d e f g h i j k l m n o p q r s t
 fct_unique(f) # all possible levels
 #>  [1] a b c d e f g h i j k l m n o p q r s t

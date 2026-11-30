@@ -20,8 +20,8 @@ fct_shuffle(f)
 f <- factor(c("a", "b", "c"))
 fct_shuffle(f)
 #> [1] a b c
-#> Levels: c a b
+#> Levels: b a c
 fct_shuffle(f)
 #> [1] a b c
-#> Levels: c b a
+#> Levels: b c a
 ```

@@ -33,15 +33,15 @@ to drop unused factor levels.
 ``` r
 f <- factor(sample(letters[1:3], 20, replace = TRUE))
 f
-#>  [1] b b a b c b b a c a b c b c c c b c b a
+#>  [1] c a a c b b a b c b b a c a b c b c c c
 #> Levels: a b c
 fct_expand(f, "d", "e", "f")
-#>  [1] b b a b c b b a c a b c b c c c b c b a
+#>  [1] c a a c b b a b c b b a c a b c b c c c
 #> Levels: a b c d e f
 fct_expand(f, letters[1:6])
-#>  [1] b b a b c b b a c a b c b c c c b c b a
+#>  [1] c a a c b b a b c b b a c a b c b c c c
 #> Levels: a b c d e f
 fct_expand(f, "Z", after = 0)
-#>  [1] b b a b c b b a c a b c b c c c b c b a
+#>  [1] c a a c b b a b c b b a c a b c b c c c
 #> Levels: Z a b c
 ```

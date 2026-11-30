@@ -11,6 +11,7 @@ in R for Data Science.
 ## Ordering by frequency
 
 ``` r
+
 library(dplyr)
 library(ggplot2)
 library(forcats)
@@ -20,6 +21,7 @@ Let’s try answering the question, “what are the most common hair colors
 of star wars characters?” Let’s start off by making a bar plot:
 
 ``` r
+
 ggplot(starwars, aes(y = hair_color)) + 
   geom_bar()
 ```
@@ -34,6 +36,7 @@ want it ordered by its frequency. To do so, we can use the function
 [`fct_infreq()`](https://forcats.tidyverse.org/dev/reference/fct_inorder.md):
 
 ``` r
+
 ggplot(starwars, aes(y = fct_infreq(hair_color))) + 
   geom_bar()
 ```
@@ -64,6 +67,7 @@ There are two ways to represent a missing value in a factor:
   default:
 
   ``` r
+
   f <- factor(c("x", "y", NA))
   levels(f)
   #> [1] "x" "y"
@@ -79,6 +83,7 @@ There are two ways to represent a missing value in a factor:
   levels. You can force `NA` to be included by setting `exclude = NULL`:
 
   ``` r
+
   f <- factor(c("x", "y", NA), exclude = NULL)
   levels(f)
   #> [1] "x" "y" NA
@@ -97,6 +102,7 @@ to convert the `NA` in the value to an NA in the levels. Then they
 appear where you’d expect:
 
 ``` r
+
 ggplot(starwars, aes(y = fct_infreq(fct_na_value_to_level(hair_color)))) + 
   geom_bar() + 
   labs(y = "Hair color")
@@ -114,6 +120,7 @@ you'd expect: in between white (4) and black
 Let’s take a look at skin color now:
 
 ``` r
+
 starwars |>
   count(skin_color, sort = TRUE)
 #> # A tibble: 31 × 2
@@ -140,6 +147,7 @@ to “lump” all the infrequent colors into one factor, “other.” The
 argument `n` is the number of levels we want to keep.
 
 ``` r
+
 starwars |>
   mutate(skin_color = fct_lump(skin_color, n = 5)) |>
   count(skin_color, sort = TRUE)
@@ -159,6 +167,7 @@ appear at least `prop` of the time. For example, let’s keep skin colors
 that at least 10% of the characters have:
 
 ``` r
+
 starwars |>
   mutate(skin_color = fct_lump(skin_color, prop = .1)) |>
   count(skin_color, sort = TRUE)
@@ -176,6 +185,7 @@ If you wanted to call it something than “other”, you can change it with
 the argument `other_level`:
 
 ``` r
+
 starwars |>
   mutate(skin_color = fct_lump(skin_color, prop = .1, other_level = "extra")) |>
   count(skin_color, sort = TRUE)
@@ -191,6 +201,7 @@ What if we wanted to see if the average mass differed by eye color?
 We’ll only look at the 6 most popular eye colors and remove `NA`s.
 
 ``` r
+
 avg_mass_eye_color <- starwars |>
   mutate(eye_color = fct_lump(eye_color, n = 6)) |>
   group_by(eye_color) |>
@@ -218,6 +229,7 @@ was ordered by `mean_mass`. We can do this with
 which reorders one variable by another.
 
 ``` r
+
 avg_mass_eye_color |>
   mutate(eye_color = fct_reorder(eye_color, mean_mass)) |>
   ggplot(aes(x = eye_color, y = mean_mass)) + 
@@ -235,6 +247,7 @@ Let’s switch to using another dataset, `gss_cat`, the general social
 survey. What is the income distribution among the respondents?
 
 ``` r
+
 gss_cat |>
   count(rincome)
 #> # A tibble: 16 × 2
@@ -267,6 +280,7 @@ base function [`levels()`](https://rdrr.io/r/base/levels.html), which
 prints them in order:
 
 ``` r
+
 levels(gss_cat$rincome)
 #>  [1] "No answer"      "Don't know"     "Refused"       
 #>  [4] "$25000 or more" "$20000 - 24999" "$15000 - 19999"
@@ -281,6 +295,7 @@ reordering the levels of `rincome` randomly with
 [`fct_shuffle()`](https://forcats.tidyverse.org/dev/reference/fct_shuffle.md):
 
 ``` r
+
 reshuffled_income <- gss_cat$rincome |>
   fct_shuffle()
 
@@ -308,6 +323,7 @@ For example, let’s say we wanted to move `Lt $1000` and `$1000 to 2999`
 to the front. We would write:
 
 ``` r
+
 fct_relevel(reshuffled_income, c("Lt $1000", "$1000 to 2999")) |>
   levels()
 #>  [1] "Lt $1000"       "$1000 to 2999"  "$3000 to 3999" 
@@ -321,6 +337,7 @@ fct_relevel(reshuffled_income, c("Lt $1000", "$1000 to 2999")) |>
 What if we want to move them to the second and third place?
 
 ``` r
+
 fct_relevel(reshuffled_income, c("Lt $1000", "$1000 to 2999"), after = 1) |>
   levels()
 #>  [1] "$3000 to 3999"  "Lt $1000"       "$1000 to 2999" 
